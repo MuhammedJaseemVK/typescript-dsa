@@ -113,3 +113,84 @@ console.log(findMissingAndRepeating(nums)); // { missing: 2, repeating: 1 }
 Time Complexity: O (n)
 
 Space Complexity: O(1)
+
+# Optimal Approach 2
+
+```ts
+
+function findMissingAndRepeating(
+    nums: number[]
+): { missing: number; repeating: number } {
+
+    const n: number = nums.length;
+
+    // Step 1: XOR all actual and expected numbers
+    const xorActual: number = nums.reduce(
+        (acc, num) => acc ^ num,
+        0
+    );
+
+    let xorExpected: number = 0;
+
+    for (let i = 1; i <= n; i++) {
+        xorExpected ^= i;
+    }
+
+    // This gives missing ^ repeating
+    const xorDifference: number = xorActual ^ xorExpected;
+
+    // Step 2: Find the rightmost differentiating bit
+    const rightMostSetBit: number = xorDifference & -xorDifference;
+
+    // Step 3: Divide numbers into two groups using the differentiating bit
+    let group0: number = 0;
+    let group1: number = 0;
+
+    for (let i = 0; i < n; i++) {
+
+        // Process actual numbers
+        if ((nums[i] & rightMostSetBit) === 0) {
+            group0 ^= nums[i];
+        } else {
+            group1 ^= nums[i];
+        }
+
+        // Process expected numbers
+        const expectedNum: number = i + 1;
+
+        if ((expectedNum & rightMostSetBit) === 0) {
+            group0 ^= expectedNum;
+        } else {
+            group1 ^= expectedNum;
+        }
+    }
+
+    // Step 4: Identify which number is repeating and which is missing
+    let missing: number;
+    let repeating: number;
+
+    if (nums.includes(group0)) {
+        repeating = group0;
+        missing = group1;
+    } else {
+        repeating = group1;
+        missing = group0;
+    }
+
+    return { missing, repeating };
+}
+
+// Example usage
+const nums: number[] = [3, 5, 4, 1, 1];
+
+console.log(findMissingAndRepeating(nums));
+
+// Output:
+// { missing: 2, repeating: 1 }
+```
+
+Time Complexity: O (n)
+
+Space Complexity: O(1)
+
+```ts
