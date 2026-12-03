@@ -40,7 +40,44 @@ Time Complexity: O(N)
 
 Space Complexity: O(1)
 
+# Optimal - Binary search (using recursion) 
+```ts
+const nums: number[] = [-1, 0, 3, 5, 9, 12];
+const target: number = 9;
+
+function binarySearch(
+    nums: number[],
+    left: number,
+    right: number,
+    target: number
+): number {
+
+    if (right < left) {
+        return -1;
+    }
+
+    const middle = left + Math.floor((right - left) / 2);
+
+    if (nums[middle] === target) {
+        return middle;
+    } else if (target > nums[middle]) {
+        return binarySearch(nums, middle + 1, right, target);
+    } else {
+        return binarySearch(nums, left, middle - 1, target);
+    }
+}
+
+const left = 0;
+const right = nums.length - 1;
+
+console.log(binarySearch(nums, left, right, target)); // 4
+```
+Time Complexity: O(log N)
+
+Space Complexity: O(log N)
+
 # Optimal - Binary search (using loop)
+Better in terms of space complexity as well
 ```ts
 function search(nums: number[], target: number): number {
     let left: number = 0;
