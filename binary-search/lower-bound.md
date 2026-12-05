@@ -1,68 +1,63 @@
-# Lower Bound
+# Search insert position
 
-Given a sorted array of nums and an integer x, write a program to find the lower bound of x.
-
-The lower bound algorithm finds the first and smallest index in a sorted array where the value at that index is greater than or equal to a given key i.e. x.
-
-If no such index is found, return the size of the array.
+Given a sorted array of nums consisting of distinct integers and a target value, return the index if the target is found. If not, return the index where it would be if it were inserted in order.
 
 Example 1:
-Input : nums= [1,2,2,3], x = 2
+Input: nums = [1, 3, 5, 6], target = 5
 
-Output:1
+Output: 2
 
-Explanation:
-
-Index 1 is the smallest index such that arr[1] >= x.
+Explanation: The target value 5 is found at index 2 in the sorted array. Hence, the function returns 2.
 
 Example 2:
-Input : nums= [3,5,8,15,19], x = 9
+Input: nums = [1, 3, 5, 6], target = 2
 
-Output: 3
+Output: 1
 
-Explanation:
-
-Index 3 is the smallest index such that arr[3] >= x.
+Explanation: The target value 2 is not found in the array. However, it should be inserted at index 1 to maintain the sorted order of the array.
 
 # Optimal - Binary search (using loop)
 ```ts
-function lowerBound(nums: number[], x: number): number {
+
+function searchInsert(nums: number[], target: number): number {
   let left = 0;
   let right = nums.length - 1;
 
-  let smallerBound = nums.length;
+  let insertPosition = nums.length;
 
   while (left <= right) {
     const middle = left + Math.floor((right - left) / 2);
 
-    if (nums[middle] >= x) {
-      smallerBound = middle;
+    if (nums[middle] === target) {
+      return middle;
+    } else if (nums[middle] > target) {
+      insertPosition = middle;
       right = middle - 1;
     } else {
       left = middle + 1;
     }
   }
 
-  return smallerBound;
+  return insertPosition;
 }
 
 // Example 1
-const nums1 = [1, 2, 2, 3];
-const x1 = 2;
+const nums1 = [1, 3, 5, 6];
+const target1 = 5;
 
-console.log(lowerBound(nums1, x1)); // 1
+console.log(searchInsert(nums1, target1)); // 2
 
 // Example 2
-const nums2 = [3, 5, 8, 15, 19];
-const x2 = 9;
+const nums2 = [1, 3, 5, 6];
+const target2 = 2;
 
-console.log(lowerBound(nums2, x2)); // 3
+console.log(searchInsert(nums2, target2)); // 1
 
 // Example 3
-const nums3 = [1, 2, 3, 4];
-const x3 = 5;
+const nums3 = [1, 3, 5, 6];
+const target3 = 7;
 
-console.log(lowerBound(nums3, x3)); // 4
+console.log(searchInsert(nums3, target3)); // 4
 ```
 
 Time Complexity: O(log N)
