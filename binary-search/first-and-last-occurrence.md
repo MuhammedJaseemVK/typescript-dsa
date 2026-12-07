@@ -131,3 +131,60 @@ console.log(searchRange(nums2, target2)); // [-1, -1]
 Time Complexity: O(log N) + O(log N) = O(log N)
 
 Space Complexity: O(1)
+
+# Optimal - Binary search (using 2 binary searches, 1 for first couucrance and second from there to end)
+
+```ts
+function searchRange(nums: number[], target: number): number[] {
+
+    let left = 0;
+    let right = nums.length - 1;
+
+    let start = -1;
+    let end = -1;
+
+    // First occurrence
+    while (left <= right) {
+        const middle = left + Math.floor((right - left) / 2);
+
+        if (nums[middle] === target) {
+            start = middle;
+            right = middle - 1;
+        } else if (nums[middle] < target) {
+            left = middle + 1;
+        } else {
+            right = middle - 1;
+        }
+    }
+
+    if (start === -1) {
+        return [-1, -1];
+    }
+
+    // Last occurrence
+    left = start;
+    right = nums.length - 1;
+
+    while (left <= right) {
+        const middle = left + Math.floor((right - left) / 2);
+
+        if (nums[middle] === target) {
+            end = middle;
+            left = middle + 1;
+        } else if (nums[middle] < target) { // !!This condition will never be satisfied and can be safely removed.!!
+            left = middle + 1;
+        } else {
+            right = middle - 1;
+        }
+    }
+
+    return [start, end];
+}
+
+console.log(searchRange([5, 7, 7, 8, 8, 10], 8));  // [3, 4]
+console.log(searchRange([5, 7, 7, 8, 8, 10], 6));  // [-1, -1]
+console.log(searchRange([5, 7, 7, 8, 8, 10], 5));  // [0, 0]
+```
+Time Complexity: O(log N) + O(log N) = O(log N)
+
+Space Complexity: O(1)
