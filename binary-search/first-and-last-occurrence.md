@@ -22,6 +22,47 @@ Input: nums = [5, 7, 7, 8, 8, 10], target = 5
 Output:
 [0, 0]
 
+# Bruteforce
+```ts
+function searchRange(nums: number[], target: number): number[] {
+  let start = -1;
+  let end = -1;
+
+  for (let i = 0; i < nums.length; i++) {
+    if (nums[i] === target) {
+      if (start === -1) {
+        start = i;
+      }
+
+      end = i;
+    }
+  }
+
+  return [start, end];
+}
+
+// Example 1
+const nums1 = [5, 7, 7, 8, 8, 10];
+const target1 = 8;
+
+console.log(searchRange(nums1, target1)); // [3, 4]
+
+// Example 2
+const nums2 = [5, 7, 7, 8, 8, 10];
+const target2 = 34;
+
+console.log(searchRange(nums2, target2)); // [-1, -1]
+
+// Example 3
+const nums3 = [5, 7, 7, 8, 8, 10];
+const target3 = 5;
+
+console.log(searchRange(nums3, target3)); // [0, 0]
+```
+Time Complexity: O(N)
+
+Space Complexity: O(1)
+
 # Optimal - Binary search (using lower bound and upperBound)
 ```ts
 function lowerBound(nums: number[], target: number): number {
