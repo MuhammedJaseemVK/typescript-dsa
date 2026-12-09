@@ -18,7 +18,7 @@ Explanation: Here, the target is 3. Since 3 is not present in the given rotated 
 
 # Bruteforce
 ```ts
-function search(nums: number[], target: number): number[] {
+function search(nums: number[], target: number): number {
   for (let i = 0; i < nums.length; i++) {
     if (nums[i] === target) {
       return i
