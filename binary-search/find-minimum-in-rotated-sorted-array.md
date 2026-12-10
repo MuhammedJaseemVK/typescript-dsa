@@ -40,3 +40,40 @@ console.log(findMinimum([7, 0, 3, 5, 9, 12])); // 7
 Time Complexity: O(N)
 
 Space Complexity: O(1)
+
+# Optimized - Binary search
+
+```ts
+function findMinimum(nums: number[]): number {
+    let min = Infinity;
+    let left = 0;
+    let right = nums.length - 1;
+
+    while (left <= right) {
+        const middle = left + Math.floor((right - left) / 2);
+
+        if (nums[left] <= nums[middle]) {
+            min = Math.min(min, nums[left]);
+            left = middle + 1;
+        } else {
+            min = Math.min(min, nums[middle]);
+            right = middle - 1;
+        }
+    }
+
+    return min;
+}
+
+// Example 1
+console.log(findMinimum([3, 4, 5, 1, 2])); // 1
+
+// Example 2
+console.log(findMinimum([4, 5, 6, 7, 0, 1, 2])); // 0
+
+// Example 3
+console.log(findMinimum([11, 13, 15, 17])); // 11
+```
+
+Time Complexity: O(log N)
+
+Space Complexity: O(1)
