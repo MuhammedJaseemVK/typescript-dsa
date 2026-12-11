@@ -20,7 +20,7 @@ Explanation:Here, the element 1 is the minimum element in the array.
 # Bruteforce
 ```ts
 function findMinimum(nums: number[]): number {
-    const smallest = nums[0];
+    let smallest = nums[0];
     for (let i = 0; i < nums.length; i++) {
         if (nums[i] <= smallest) {
             smallest = nums[i];
