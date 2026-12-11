@@ -16,7 +16,25 @@ Output: 3
 
 Explanation: The original array should be [1, 2, 3, 4, 5]. So, we can notice that the array has been rotated 3 times.
 
-Time Complexity: O(log N)
+# Brute force
+
+```ts
+function findKRotation(nums: number[]): number {
+    let smallest = nums[0];
+    let smallestIndex = 0;
+
+    for (let i = 0; i < nums.length; i++) {
+        if (nums[i] <= smallest) {
+            smallest = nums[i];
+            smallestIndex = i;
+        }
+    }
+
+    return smallestIndex;
+}
+```
+
+Time Complexity: O(N)
 
 Space Complexity: O(1)
 
