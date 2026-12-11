@@ -17,7 +17,7 @@ Output: -1
 Explanation: The target integer 2 does not exist in nums so return -1
 
 
-# Bruteforce - Binary search
+# Bruteforce
 ```ts
 function search(nums: number[], target: number): number {
     for (let i = 0; i < nums.length; i++) {
