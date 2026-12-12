@@ -40,3 +40,19 @@ function singleNonDuplicate(nums: number[]): number {
 Time Complexity: O(N)
 
 Space Complexity: O(1)
+
+# Better - using XOR
+```ts
+function singleNonDuplicate(nums: number[]): number {
+    let xor = 0;
+    for (let i = 0; i < nums.length; i++) {
+        xor = xor ^ nums[i]
+    }
+
+    return xor
+}
+```
+
+Time Complexity: O(N)
+
+Space Complexity: O(1)
