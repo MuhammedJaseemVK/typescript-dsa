@@ -35,6 +35,15 @@ function singleNonDuplicate(nums: number[]): number {
 
     return -1;
 }
+
+// Example 1
+console.log(singleNonDuplicate([1, 1, 2, 2, 3, 3, 4, 5, 5, 6, 6])); // 4
+
+// Example 2
+console.log(singleNonDuplicate([1, 1, 3, 5, 5])); // 3
+
+// Example 3
+console.log(singleNonDuplicate([1, 1, 2])); // 2
 ```
 
 Time Complexity: O(N)
@@ -51,8 +60,63 @@ function singleNonDuplicate(nums: number[]): number {
 
     return xor
 }
+
+// Example 1
+console.log(singleNonDuplicate([1, 1, 2, 2, 3, 3, 4, 5, 5, 6, 6])); // 4
+
+// Example 2
+console.log(singleNonDuplicate([1, 1, 3, 5, 5])); // 3
+
+// Example 3
+console.log(singleNonDuplicate([1, 1, 2])); // 2
 ```
 
 Time Complexity: O(N)
+
+Space Complexity: O(1)
+
+# Optimized
+```ts
+function singleNonDuplicate(nums: number[]): number {
+    let left = 0;
+    let right = nums.length - 1;
+
+    while (left <= right) {
+        const middle = left + Math.floor((right - left) / 2);
+
+        if (nums[middle - 1] === nums[middle]) {
+            if (((middle - 1) % 2) === 0) {
+                left = middle + 1;
+            } else {
+                right = middle - 1;
+            }
+        } else if (nums[middle] === nums[middle + 1]) {
+            if ((middle % 2) === 1) {
+                right = middle - 1;
+            } else {
+                left = middle + 1;
+            }
+        } else {
+            return nums[middle];
+        }
+    }
+
+    return -1;
+}
+
+// Example 1
+console.log(singleNonDuplicate([1, 1, 2, 2, 3, 3, 4, 5, 5, 6, 6])); // 4
+
+// Example 2
+console.log(singleNonDuplicate([1, 1, 3, 5, 5])); // 3
+
+// Example 3
+console.log(singleNonDuplicate([1, 1, 2])); // 2
+
+// Example 4
+console.log(singleNonDuplicate([1, 2, 2])); // 1
+```
+
+Time Complexity: O(log N)
 
 Space Complexity: O(1)
