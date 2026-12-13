@@ -52,3 +52,50 @@ console.log(NthRoot(2, 16)); // 4
 Time Complexity: O(m^(1/n))
 
 Space Complexity: O(1)
+
+# Optimal - Binary search
+```ts
+function nthRoot(n: number, m: number): number {
+    if (m === 0) {
+        return 0;
+    }
+
+    let left = 1;
+    let right = m;
+
+    while (left <= right) {
+        const middle = left + Math.floor((right - left) / 2);
+
+        const nthPower = Math.pow(middle, n);
+
+        if (nthPower === m) {
+            return middle;
+        } else if (nthPower < m) {
+            left = middle + 1;
+        } else {
+            right = middle - 1;
+        }
+    }
+
+    return -1;
+}
+
+// Example 1
+console.log(nthRoot(3, 27)); // 3
+
+// Example 2
+console.log(nthRoot(4, 69)); // -1
+
+// Example 3
+console.log(nthRoot(6, 0)); // 0
+
+// Example 4
+console.log(nthRoot(2, 16)); // 4
+
+// Example 5
+console.log(nthRoot(3, 64)); // 4
+```
+
+Time Complexity: O(log m)
+
+Space Complexity: O(1)
