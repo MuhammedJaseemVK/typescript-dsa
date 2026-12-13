@@ -109,7 +109,7 @@ console.log(countOccurrences([1, 2, 3, 4, 5], 6)); // 0
 console.log(countOccurrences([1, 1, 2, 2, 2, 3], 2)); // 3
 ```
 
-Time Complexity: O(log N)
+Time Complexity: O(log N) + O(log N) = O(log N)
 
 Space Complexity: O(1)
 
@@ -171,6 +171,6 @@ console.log(countOccurrences([1, 2, 3, 4, 5], 6)); // 0
 // Example 4
 console.log(countOccurrences([1, 1, 2, 2, 2, 3], 2)); // 3
 ```
-Time Complexity: O(log N)
+Time Complexity: O(log N) + O(log N) = O(log N)
 
 Space Complexity: O(1)
