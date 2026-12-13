@@ -47,7 +47,7 @@ Time Complexity: O(N)
 
 Space Complexity: O(1)
 
-# Optimized - using Binary search
+# Optimal - using Binary search
 ```ts
 function countOccurrences(arr: number[], target: number): number {
     let left = 0;
@@ -109,6 +109,68 @@ console.log(countOccurrences([1, 2, 3, 4, 5], 6)); // 0
 console.log(countOccurrences([1, 1, 2, 2, 2, 3], 2)); // 3
 ```
 
+Time Complexity: O(log N)
+
+Space Complexity: O(1)
+
+# Optimal - using Binary search using lowerBound and upperBound
+
+```ts
+function countOccurrences(arr: number[], target: number): number {
+  let left = 0;
+  let right = arr.length - 1;
+
+  // Lower Bound
+  let lowerBound = arr.length;
+
+  while (left <= right) {
+    const middle = left + Math.floor((right - left) / 2);
+
+    if (arr[middle] >= target) {
+      lowerBound = middle;
+      right = middle - 1;
+    } else {
+      left = middle + 1;
+    }
+  }
+
+  // Target does not exist
+  if (lowerBound === arr.length || arr[lowerBound] !== target) {
+    return 0;
+  }
+
+  // Upper Bound
+  left = lowerBound;
+  right = arr.length - 1;
+
+  let upperBound = arr.length;
+
+  while (left <= right) {
+    const middle = left + Math.floor((right - left) / 2);
+
+    if (arr[middle] > target) {
+      upperBound = middle;
+      right = middle - 1;
+    } else {
+      left = middle + 1;
+    }
+  }
+
+  return upperBound - lowerBound;
+}
+
+// Example 1
+console.log(countOccurrences([0, 0, 1, 1, 1, 2, 3], 1)); // 3
+
+// Example 2
+console.log(countOccurrences([5, 5, 5, 5, 5, 5], 5)); // 6
+
+// Example 3
+console.log(countOccurrences([1, 2, 3, 4, 5], 6)); // 0
+
+// Example 4
+console.log(countOccurrences([1, 1, 2, 2, 2, 3], 2)); // 3
+```
 Time Complexity: O(log N)
 
 Space Complexity: O(1)
