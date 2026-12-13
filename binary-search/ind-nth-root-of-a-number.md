@@ -1,0 +1,52 @@
+# Find Nth root of a number
+
+Given two numbers N and M, find the Nth root of M. The Nth root of a number M is defined as a number X such that when X is raised to the power of N, it equals M. If the Nth root is not an integer, return -1.
+
+Example 1:
+Input: N = 3, M = 27
+
+Output: 3
+
+Explanation: The cube root of 27 is equal to 3.
+
+Example 2:
+Input: N = 4, M = 69
+
+Output:-1
+
+Explanation: The 4th root of 69 does not exist. So, the answer is -1.
+
+# Bruteforce
+```ts
+function NthRoot(n: number, m: number): number {
+    for (let i = 1; i <= m; i++) {
+        const nthPower = Math.pow(i, n);
+
+        if (nthPower === m) {
+            return i;
+        }
+
+        if (nthPower > m) {
+            break;
+        }
+    }
+
+    return -1;
+}
+
+// Example 1
+console.log(NthRoot(3, 27)); // 3
+
+// Example 2
+console.log(NthRoot(4, 69)); // -1
+
+// Example 3
+console.log(NthRoot(2, 16)); // 4
+
+// Example 4
+console.log(NthRoot(3, 64)); // 4
+```
+
+Time Complexity: O(m^(1/n))
+
+Space Complexity: O(1)
