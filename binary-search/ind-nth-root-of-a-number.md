@@ -19,6 +19,8 @@ Explanation: The 4th root of 69 does not exist. So, the answer is -1.
 # Bruteforce
 ```ts
 function NthRoot(n: number, m: number): number {
+    if (m === 0) return 0;
+
     for (let i = 1; i <= m; i++) {
         const nthPower = Math.pow(i, n);
 
@@ -41,10 +43,10 @@ console.log(NthRoot(3, 27)); // 3
 console.log(NthRoot(4, 69)); // -1
 
 // Example 3
-console.log(NthRoot(2, 16)); // 4
+console.log(NthRoot(6, 0)); // 0
 
 // Example 4
-console.log(NthRoot(3, 64)); // 4
+console.log(NthRoot(2, 16)); // 4
 ```
 
 Time Complexity: O(m^(1/n))
