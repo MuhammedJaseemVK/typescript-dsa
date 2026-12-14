@@ -56,3 +56,42 @@ console.log(smallestDivisor([8, 4, 2, 3], 10)); // 2
 Time Complexity: O(N * M) where M is the maximum element
 
 Space Complexity: O(1)
+
+# Optimal - Binary search
+```ts
+function smallestDivisor(nums, limit) {
+    let left = 1;
+    let right = Math.max(...nums);
+    let answer = right;
+
+    while (left <= right) {
+        const middle = left + Math.floor((right - left) / 2);
+
+        // Calculate sum using the current divisor
+        const sum = nums.reduce(
+            (acu, cur) => acu + Math.ceil(cur / middle), 0
+        );
+
+        if (sum <= limit) {
+            // Valid divisor: save it and search for a smaller one
+            answer = middle;
+            right = middle - 1;
+        } else {
+            // Invalid divisor: search for a larger one
+            left = middle + 1;
+        }
+    }
+
+    return answer;
+}
+
+// Example 1
+console.log(smallestDivisor([1, 2, 3, 4, 5], 8)); // 3
+
+// Example 2
+console.log(smallestDivisor([8, 4, 2, 3], 10)); // 2
+```
+
+Time Complexity: O(log N * M) where M is the maximum element
+
+Space Complexity: O(1)
