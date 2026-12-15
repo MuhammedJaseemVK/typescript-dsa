@@ -20,6 +20,54 @@ Output: 25
 
 Explanation: If Koko eats 25 bananas/hr, he will take 1, 1, 1, 1, and 1 hour to eat the piles accordingly. So, he will take 5 hours to complete all the piles
 
+# Brute force
+```ts
+function minimumRateToEatBananas(nums: number[], h: number): number {
+
+  let maxBananas = Math.max(...nums);
+
+  for (let k = 1; k <= maxBananas; k++) {
+
+    let hourSum = 0;
+
+    for (let i = 0; i < nums.length; i++) {
+      hourSum += Math.ceil(nums[i] / k);
+
+      if (hourSum > h) {
+        break;
+      }
+    }
+
+    if (hourSum <= h) {
+      return k;
+    }
+  }
+
+  return maxBananas;
+}
+
+// Example 1
+const nums1 = [7, 15, 6, 3];
+const h1 = 8;
+
+console.log(minimumRateToEatBananas(nums1, h1)); // 5
+
+// Example 2
+const nums2 = [25, 12, 8, 14, 19];
+const h2 = 5;
+
+console.log(minimumRateToEatBananas(nums2, h2)); // 25
+
+// Example 3
+const nums3 = [30, 11, 23, 4, 20];
+const h3 = 6;
+
+console.log(minimumRateToEatBananas(nums3, h3)); // 23
+```
+Time Complexity: O(N × max(nums))
+
+Space Complexity: O(1)
+
 # Optimal - Binary search
 ```ts
 function minimumRateToEatBananas(nums: number[], h: number): number {
