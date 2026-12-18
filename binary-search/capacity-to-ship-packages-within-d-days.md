@@ -110,3 +110,120 @@ console.log(shipWithinDays(n3, weights3, days3)); // 3
 Time Complexity: O(N × S) where N = Number of packages and S = Sum of all package weights.
 
 Space Complexity: O(1)
+
+# Optimal
+```ts
+
+function shipWithinDays(
+    numberOfPackages: number,
+    packageWeights: number[],
+    allowedDays: number
+): number {
+
+    // Minimum capacity must accommodate the heaviest package.
+    const minimumShipCapacity = Math.max(...packageWeights);
+
+    // Maximum capacity allows all packages to be shipped in one day.
+    const maximumShipCapacity = packageWeights.reduce(
+        (totalWeight, currentWeight) => totalWeight + currentWeight,
+        0
+    );
+
+    let lowerCapacity = minimumShipCapacity;
+    let upperCapacity = maximumShipCapacity;
+
+    // Calculate the number of days required for a given ship capacity.
+    function calculateRequiredDays(
+        packageWeights: number[],
+        dailyShipCapacity: number,
+        allowedDays: number
+    ): number {
+
+        let requiredDays = 1;
+        let currentDayLoad = 0;
+
+        for (const packageWeight of packageWeights) {
+
+            // Start a new day if the current package exceeds the remaining capacity.
+            if (currentDayLoad + packageWeight > dailyShipCapacity) {
+
+                requiredDays++;
+                currentDayLoad = packageWeight;
+
+                // Stop early if the allowed number of days is exceeded.
+                if (requiredDays > allowedDays) {
+                    return requiredDays;
+                }
+
+            } else {
+
+                // Add the current package to the ongoing day's shipment.
+                currentDayLoad += packageWeight;
+            }
+        }
+
+        return requiredDays;
+    }
+
+    // Binary search for the minimum valid ship capacity.
+    while (lowerCapacity <= upperCapacity) {
+
+        const middleCapacity = lowerCapacity + Math.floor(
+            (upperCapacity - lowerCapacity) / 2
+        );
+
+        const requiredDays = calculateRequiredDays(
+            packageWeights,
+            middleCapacity,
+            allowedDays
+        );
+
+        if (requiredDays <= allowedDays) {
+
+            // Capacity is sufficient, so search for a smaller valid capacity.
+            upperCapacity = middleCapacity - 1;
+
+        } else {
+
+            // Capacity is insufficient, so search for a larger capacity.
+            lowerCapacity = middleCapacity + 1;
+        }
+    }
+
+    // The lower boundary represents the minimum valid ship capacity.
+    return lowerCapacity;
+}
+
+
+// Example 1
+const numberOfPackages1 = 10;
+const packageWeights1 = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+const allowedDays1 = 5;
+
+console.log(
+    shipWithinDays(numberOfPackages1, packageWeights1, allowedDays1)
+); // 15
+
+
+// Example 2
+const numberOfPackages2 = 3;
+const packageWeights2 = [3, 2, 2];
+const allowedDays2 = 2;
+
+console.log(
+    shipWithinDays(numberOfPackages2, packageWeights2, allowedDays2)
+); // 4
+
+
+// Example 3
+const numberOfPackages3 = 5;
+const packageWeights3 = [1, 2, 3, 1, 1];
+const allowedDays3 = 4;
+
+console.log(
+    shipWithinDays(numberOfPackages3, packageWeights3, allowedDays3)
+); // 3
+```
+Time Complexity: O(N × logS) where N = Number of packages and S = Sum of all package weights.
+
+Space Complexity: O(1)
