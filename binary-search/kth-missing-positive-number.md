@@ -151,3 +151,86 @@ const k4 = 9;
 
 console.log(findKthPositive(arr4, k4)); // 14
 ```
+Time Complexity: O(N)
+
+Space Complexity: O(1)
+
+# Optimal (Binary search)
+
+```ts
+function findKthPositive(
+    arr: number[],
+    k: number
+): number {
+
+    // Initialize binary search boundaries
+    let left = 0;
+    let right = arr.length - 1;
+
+    // Perform binary search to find the correct position
+    while (left <= right) {
+
+        // Calculate the middle index
+        const middle = left + Math.floor((right - left) / 2);
+
+        // Calculate the number of missing positive integers
+        // before the current array element
+        const missingCount = arr[middle] - (middle + 1);
+
+        // If missing count is less than k,
+        // the kth missing number lies on the right side
+        if (missingCount < k) {
+
+            // Search in the right half
+            left = middle + 1;
+
+        } else {
+
+            // Otherwise, search in the left half
+            right = middle - 1;
+        }
+    }
+
+    // Return the kth missing positive number
+    // left represents the number of array elements before the answer
+    return left + k;
+}
+
+
+// Example 1
+const arr1 = [2, 3, 4, 7, 11];
+const k1 = 5;
+
+console.log(findKthPositive(arr1, k1)); // 9
+
+
+// Example 2
+const arr2 = [1, 2, 3, 4];
+const k2 = 2;
+
+console.log(findKthPositive(arr2, k2)); // 6
+
+
+// Example 3
+const arr3 = [2, 3, 4, 5, 6, 7];
+const k3 = 1;
+
+console.log(findKthPositive(arr3, k3)); // 1
+
+
+// Example 4
+const arr4 = [5, 6, 7, 8, 9];
+const k4 = 9;
+
+console.log(findKthPositive(arr4, k4)); // 14
+
+
+// Example 5 - Answer lies outside the array
+const arr5 = [2, 3, 4, 7, 11];
+const k5 = 10;
+
+console.log(findKthPositive(arr5, k5)); // 15
+```
+Time Complexity: O(log N)
+
+Space Complexity: O(1)
