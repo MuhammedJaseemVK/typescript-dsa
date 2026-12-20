@@ -84,3 +84,70 @@ console.log(findKthPositive(arr4, k4)); // 14
 Time Complexity: O(N)
 
 Space Complexity: O(1)
+
+# Brute force - (Counting gap approach)
+```
+function findKthPositive(
+    arr: number[],
+    k: number
+): number {
+
+    // Initially, previous number is 0
+    // This helps us count missing numbers before the first element
+    let prev = 0;
+
+    // Traverse through the given sorted array
+    for (const num of arr) {
+
+        // Calculate the number of missing positive integers
+        // between prev and the current array element
+        const missing = num - prev - 1;
+
+        // Check if the kth missing number lies within this gap
+        if (k <= missing) {
+
+            // Return the kth missing number
+            return prev + k;
+        }
+
+        // Skip the current gap because the answer is not here
+        // Reduce k by the number of missing elements in this gap
+        k -= missing;
+
+        // Update prev to the current array element
+        prev = num;
+    }
+
+    // If the kth missing number is not found within the array,
+    // it must be after the last array element
+    return prev + k;
+}
+
+
+// Example 1
+const arr1 = [2, 3, 4, 7, 11];
+const k1 = 5;
+
+console.log(findKthPositive(arr1, k1)); // 9
+
+
+// Example 2
+const arr2 = [1, 2, 3, 4];
+const k2 = 2;
+
+console.log(findKthPositive(arr2, k2)); // 6
+
+
+// Example 3
+const arr3 = [2, 3, 4, 5, 6, 7];
+const k3 = 1;
+
+console.log(findKthPositive(arr3, k3)); // 1
+
+
+// Example 4
+const arr4 = [5, 6, 7, 8, 9];
+const k4 = 9;
+
+console.log(findKthPositive(arr4, k4)); // 14
+```
