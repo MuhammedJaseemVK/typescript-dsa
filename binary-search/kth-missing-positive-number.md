@@ -86,7 +86,7 @@ Time Complexity: O(N)
 Space Complexity: O(1)
 
 # Brute force - (Counting gap approach)
-```
+```ts
 function findKthPositive(
     arr: number[],
     k: number
