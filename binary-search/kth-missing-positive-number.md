@@ -24,74 +24,62 @@ The missing numbers are [2, 3, 5, 7, 10, ...]. The 3ʳᵈ missing number is 5.
 
 # Brute force
 ```ts
-
-function shipWithinDays(
-    n: number,
-    weights: number[],
-    days: number
+function findKthPositive(
+    arr: number[],
+    k: number
 ): number {
 
-    // Minimum possible capacity must be at least the heaviest package
-    const minCapacity = Math.max(...weights);
+    // Traverse through the given sorted array
+    for (let i = 0; i < arr.length; i++) {
 
-    // Maximum possible capacity is the sum of all package weights
-    const maxCapacity = weights.reduce((sum, weight) => sum + weight, 0);
+        // If the current array element is less than
+        // or equal to k, it means this number is present
+        // and cannot be considered missing
+        if (arr[i] <= k) {
 
-    // Try every possible capacity to find the minimum valid capacity
-    for (let capacityPerDay = minCapacity; capacityPerDay <= maxCapacity; capacityPerDay++) {
+            // Increase k to account for the number
+            // that is already present in the array
+            k++;
 
-        let daysRequired = 1;
-        let currentLoad = 0;
+        } else {
 
-        // Simulate shipping packages in their given order
-        for (const weight of weights) {
-
-            if (currentLoad + weight > capacityPerDay) {
-
-                // Current package cannot fit, so start a new day
-                daysRequired++;
-                currentLoad = weight;
-
-            } else {
-
-                // Add the package to the current day's shipment
-                currentLoad += weight;
-            }
-        }
-
-        // If we can ship all packages within the allowed days,
-        // this is the minimum valid capacity
-        if (daysRequired <= days) {
-            return capacityPerDay;
+            // If the current element is greater than k,
+            // we have found the kth missing positive number
+            break;
         }
     }
 
-    return -1;
+    // Return the kth missing positive number
+    return k;
 }
 
 
 // Example 1
-const n1 = 10;
-const weights1 = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
-const days1 = 5;
+const arr1 = [2, 3, 4, 7, 11];
+const k1 = 5;
 
-console.log(shipWithinDays(n1, weights1, days1)); // 15
+console.log(findKthPositive(arr1, k1)); // 9
 
 
 // Example 2
-const n2 = 3;
-const weights2 = [3, 2, 2];
-const days2 = 2;
+const arr2 = [1, 2, 3, 4];
+const k2 = 2;
 
-console.log(shipWithinDays(n2, weights2, days2)); // 4
+console.log(findKthPositive(arr2, k2)); // 6
 
 
 // Example 3
-const n3 = 5;
-const weights3 = [1, 2, 3, 1, 1];
-const days3 = 4;
+const arr3 = [2, 3, 4, 5, 6, 7];
+const k3 = 1;
 
-console.log(shipWithinDays(n3, weights3, days3)); // 3
+console.log(findKthPositive(arr3, k3)); // 1
+
+
+// Example 4
+const arr4 = [5, 6, 7, 8, 9];
+const k4 = 9;
+
+console.log(findKthPositive(arr4, k4)); // 14
 ```
 Time Complexity: O(N)
 
