@@ -139,3 +139,112 @@ const C3 = [1, 8, 11, 3];
 
 console.log(paint(A3, B3, C3)); // 11
 ```
+
+TC - O(N × C(N-1, A-1))
+SC - O(A)
+
+# Better
+
+```ts
+function paint(
+    A: number,
+    B: number,
+    C: number[]
+): number {
+
+    const MOD = 10000003;
+
+    // Find the minimum possible maximum workload.
+    // At least one painter must paint the largest board.
+    let minimumLimit = Math.max(...C);
+
+    // Maximum possible workload is the sum of all boards.
+    // This happens when one painter paints every board.
+    let maximumLimit = C.reduce(
+        (sum, length) => sum + length,
+        0
+    );
+
+    // Check whether all boards can be painted
+    // using at most A painters with the given workload limit
+    function canPaint(maxLength: number): boolean {
+
+        let paintersUsed = 1;
+        let currentWorkload = 0;
+
+        // Try assigning boards to painters in order
+        for (const length of C) {
+
+            // A single board cannot exceed the workload limit
+            if (length > maxLength) {
+                return false;
+            }
+
+            // If the current painter can take this board,
+            // add it to their workload
+            if (currentWorkload + length <= maxLength) {
+
+                currentWorkload += length;
+
+            } else {
+
+                // Otherwise, assign the board to a new painter
+                paintersUsed++;
+
+                currentWorkload = length;
+            }
+
+            // If we need more than A painters, the limit is invalid
+            if (paintersUsed > A) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    // Brute force:
+    // Try every possible workload limit until we find
+    // the smallest limit that works
+    let minimumWorkload = minimumLimit;
+
+    while (minimumWorkload <= maximumLimit) {
+
+        if (canPaint(minimumWorkload)) {
+            break;
+        }
+
+        minimumWorkload++;
+    }
+
+    // Multiply the minimum workload by time per unit
+    // and return the result modulo MOD
+    return ((minimumWorkload % MOD) * (B % MOD)) % MOD;
+}
+
+
+// Example 1
+const A1 = 3;
+const B1 = 2;
+const C1 = [5, 10, 30, 20];
+
+console.log(paint(A1, B1, C1)); // 60
+
+
+// Example 2
+const A2 = 2;
+const B2 = 5;
+const C2 = [1, 10];
+
+console.log(paint(A2, B2, C2)); // 50
+
+
+// Example 3
+const A3 = 10;
+const B3 = 1;
+const C3 = [1, 8, 11, 3];
+
+console.log(paint(A3, B3, C3)); // 11
+```
+TC - O(N × S)
+SC - O(1)
